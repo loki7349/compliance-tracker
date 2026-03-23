@@ -118,7 +118,6 @@ docker-compose up --build
 2. Backend: build `npm install`, start `node src/index.js`, set `PORT=3001`
 3. Frontend: build `npm run build`, publish directory `dist`, set `VITE_API_URL` to backend URL
 
-### Option C — Fly.io
 
 ```bash
 # Backend
@@ -130,70 +129,3 @@ cd frontend && fly launch && fly deploy
 
 ---
 
-## Project Structure
-
-```
-compliance-tracker/
-├── backend/
-│   ├── src/
-│   │   ├── index.js        # Express entry point
-│   │   ├── db.js           # SQLite setup & schema
-│   │   ├── seed.js         # Seed data
-│   │   └── routes/
-│   │       ├── clients.js
-│   │       └── tasks.js
-│   ├── Dockerfile
-│   └── package.json
-├── frontend/
-│   ├── src/
-│   │   ├── App.jsx
-│   │   ├── components/
-│   │   │   ├── ClientSidebar.jsx
-│   │   │   ├── TaskPanel.jsx
-│   │   │   ├── TaskCard.jsx
-│   │   │   ├── TaskFilters.jsx
-│   │   │   ├── StatsBar.jsx
-│   │   │   └── AddTaskModal.jsx
-│   │   └── utils/api.js
-│   ├── Dockerfile
-│   ├── nginx.conf
-│   └── package.json
-├── docker-compose.yml
-└── README.md
-```
-
----
-
-## Tradeoffs & Assumptions
-
-### Tradeoffs
-
-| Decision | Rationale |
-|----------|-----------|
-| **SQLite over Postgres** | Zero setup, file-based persistence, perfect for this scope. Easy to swap — just replace `better-sqlite3` with `pg` and update queries. |
-| **No auth/multi-tenant** | The assignment didn't ask for it; adding auth would double the scope. Assumed single-user internal tool. |
-| **Polling (30s) for client badges** | Simple and reliable. WebSockets would be overkill here. |
-| **No ORM** | Raw SQL with `better-sqlite3` is fast, readable, and avoids magic. The schema is simple enough. |
-| **Single-page app, no routing** | Only two "views" (client list + task list), a router felt unnecessary. State is kept in `App.jsx`. |
-| **Tailwind + CSS variables** | Tailwind for layout/utility, CSS variables for the dark theme palette — gives precise control over the design tokens. |
-
-### Assumptions
-
-- One user per session (no multi-user concurrency handling beyond SQLite WAL mode)
-- "Overdue" means: status is not `Completed` or `Cancelled`, AND `due_date < today`
-- Priority order for seeded data uses real-world compliance scenarios (GST, ROC, FEMA, etc.) relevant to Indian entities
-- Clients cannot be deleted via UI (destructive ops need confirmation flows beyond this scope)
-- `due_date` is stored as `TEXT` in `YYYY-MM-DD` format — SQLite's `date()` functions handle comparison correctly
-
----
-
-## If I had more time
-
-- [ ] Optimistic UI updates for status changes
-- [ ] Edit / delete task
-- [ ] Add client form in sidebar
-- [ ] Bulk status update
-- [ ] Email reminders for overdue tasks
-- [ ] CSV export
-- [ ] Dark/light theme toggle
-- [ ] Pagination for large task lists

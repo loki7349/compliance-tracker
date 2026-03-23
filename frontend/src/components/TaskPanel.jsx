@@ -276,7 +276,7 @@ function EmptyState({ hasFilters }) {
       <p style={{ fontSize: 12, color: "var(--text-dim)", margin: 0 }}>
         {hasFilters
           ? "Try adjusting or clearing your filters"
-          : "Click "Add Task" to create the first one"}
+          : "Click Add Task to create the first one"}
       </p>
     </div>
   );
