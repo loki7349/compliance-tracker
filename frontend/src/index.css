@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0d0f14;
+  --surface: #13161e;
+  --surface-2: #1a1d28;
+  --border: #252836;
+  --border-light: #2e3245;
+  --text: #e8eaf0;
+  --text-muted: #7b8099;
+  --text-dim: #4a5068;
+  --accent: #4f8ef7;
+  --accent-dim: #1e2d4a;
+  --amber: #f5a623;
+  --amber-dim: #3a2710;
+  --red: #f05252;
+  --red-dim: #3a1818;
+  --green: #22c55e;
+  --green-dim: #0f2d1c;
+  --purple: #a78bfa;
+  --purple-dim: #1f1633;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-light);
+  border-radius: 2px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-border {
+  0%, 100% { border-color: var(--red); }
+  50%       { border-color: transparent; }
+}
+
+.animate-fade-in { animation: fadeIn 0.25s ease both; }
+.animate-slide-in { animation: slideIn 0.2s ease both; }
+.overdue-pulse { animation: pulse-border 2s infinite; }
